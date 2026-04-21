@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>Tellioğlu Teknik Servis | Ağaç İşleme Makineleri Bakım & Onarım – Ankara Siteler</title>
+    <meta name="description"
+        content="Ankara Siteler'de ağaç işleme makineleri teknik servis, bakım ve tamiri. Hüseyin Tellioğlu – 30+ yıllık tecrübe ile sahada ve atölyede hizmet. 0(506) 810 88 06">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0a0a0c;
+            --bg-2: #111114;
+            --bg-3: #16161a;
+            --line: rgba(255, 255, 255, .08);
+            --line-2: rgba(255, 255, 255, .14);
+            --text: #f4f4f5;
+            --text-2: #a1a1aa;
+            --text-3: #71717a;
+            --accent: #ff6a1a;
+            --accent-2: #ff8a3d;
+            --accent-soft: rgba(255, 106, 26, .14);
+            --glow: 0 0 60px rgba(255, 106, 26, .35);
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.55;
+        }
+
+        h1, h2, h3, h4, .display {
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -.02em;
+            line-height: 1.05;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ─── GLOBAL BACKDROP (grid + spotlight) ─── */
+        .grid-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, .04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, .04) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 80%);
+        }
+
+        .noise {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: .04;
+            mix-blend-mode: overlay;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        .spot {
+            position: fixed;
+            width: 60vmin;
+            height: 60vmin;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 106, 26, .25), transparent 70%);
+            filter: blur(40px);
+            pointer-events: none;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+            transition: opacity .4s;
+        }
+
+        /* ─── NAV ─── */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 18px 0;
+            transition: padding .3s, background .3s, backdrop-filter .3s, border-color .3s;
+            border-bottom: 1px solid transparent;
+        }
+
+        .nav.scrolled {
+            padding: 12px 0;
+            background: rgba(10, 10, 12, .72);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border-bottom-color: var(--line);
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -.01em;
+        }
+
+        .brand-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), #ff3d00);
+            display: grid;
+            place-items: center;
+            color: #fff;
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, .1) inset, 0 8px 24px rgba(255, 106, 26, .4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-mark i {
+            font-size: 1.1rem;
+            animation: spin 14s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .brand-text small {
+            display: block;
+            font-size: .65rem;
+            font-weight: 400;
+            color: var(--text-3);
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            margin-top: -2px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: .9rem;
+            font-weight: 500;
+            color: var(--text-2);
+            padding: 8px 14px;
+            border-radius: 999px;
+            transition: color .2s, background .2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, .05);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: .9rem;
+            font-family: inherit;
+            border: none;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s, background .2s, color .2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(255, 106, 26, .3), inset 0 1px 0 rgba(255, 255, 255, .2);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-2);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(255, 106, 26, .45), inset 0 1px 0 rgba(255, 255, 255, .25);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, .04);
+            color: var(--text);
+            border: 1px solid var(--line);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, .08);
+            border-color: var(--line-2);
+            transform: translateY(-2px);
+        }
+
+        .btn-lg {
+            padding: 14px 26px;
+            font-size: 1rem;
+        }
+
+        .nav-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid var(--line);
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 140px 0 80px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 120% 70% at 50% -10%, rgba(255, 106, 26, .18), transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px 6px 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid var(--line);
+            font-size: .78rem;
+            font-weight: 500;
+            color: var(--text-2);
+            margin-bottom: 28px;
+        }
+
+        .badge-dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-size: .7rem;
+            position: relative;
+        }
+
+        .badge-dot::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 1px solid var(--accent);
+            animation: pulse 2s ease-out infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(.8); opacity: 1; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 6vw, 5.2rem);
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 .accent {
+            background: linear-gradient(135deg, var(--accent) 0%, #ffb088 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+        }
+
+        .hero h1 .word {
+            display: inline-block;
+            overflow: hidden;
+        }
+
+        .hero h1 .word > span {
+            display: inline-block;
+        }
+
+        .hero-sub {
+            font-size: 1.15rem;
+            color: var(--text-2);
+            max-width: 540px;
+            margin-bottom: 36px;
+            line-height: 1.7;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 44px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            padding-top: 32px;
+            border-top: 1px solid var(--line);
+            max-width: 520px;
+        }
+
+        .stat-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .stat-num .plus {
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: .8rem;
+            color: var(--text-3);
+            letter-spacing: .04em;
+        }
+
+        /* HERO IMAGE STACK */
+        .hero-visual {
+            position: relative;
+            aspect-ratio: 4 / 5;
+            max-height: 580px;
+            margin-left: auto;
+        }
+
+        .hero-img-card {
+            position: absolute;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8), 0 0 0 1px var(--line);
+            background: var(--bg-3);
+        }
+
+        .hero-img-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s ease;
+        }
+
+        .hero-img-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .hero-img-1 {
+            top: 0;
+            right: 0;
+            width: 75%;
+            height: 75%;
+            transform: rotate(2deg);
+            z-index: 2;
+        }
+
+        .hero-img-2 {
+            top: 15%;
+            left: 0;
+            width: 55%;
+            height: 45%;
+            transform: rotate(-4deg);
+            z-index: 1;
+        }
+
+        .hero-img-3 {
+            bottom: 0;
+            right: 0;
+            width: 50%;
+            height: 38%;
+            transform: rotate(3deg);
+            z-index: 1;
+        }
+
+        .floating-tag {
+            position: absolute;
+            background: rgba(10, 10, 12, .85);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 5;
+            font-size: .85rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+        }
+
+        .floating-tag i {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .floating-tag-1 {
+            top: 6%;
+            right: -20px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-tag-2 {
+            bottom: 8%;
+            left: -30px;
+            animation: float 7s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* MARQUEE */
+        .marquee {
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            background: var(--bg-2);
+            overflow: hidden;
+            padding: 22px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 60px;
+            animation: marquee 40s linear infinite;
+            width: max-content;
+        }
+
+        .marquee-item {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-3);
+            letter-spacing: .02em;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .marquee-item i {
+            color: var(--accent);
+            font-size: .6rem;
+        }
+
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* ─── SECTION SHELL ─── */
+        section {
+            position: relative;
+            z-index: 2;
+        }
+
+        .sec {
+            padding: 120px 0;
+        }
+
+        .sec-head {
+            margin-bottom: 64px;
+            max-width: 720px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: .78rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .eyebrow::before {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .sec-title {
+            font-size: clamp(2rem, 4vw, 3.4rem);
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .sec-title .accent {
+            color: var(--accent);
+        }
+
+        .sec-desc {
+            font-size: 1.05rem;
+            color: var(--text-2);
+            max-width: 620px;
+        }
+
+        .sec-head.center {
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        .sec-head.center .eyebrow {
+            justify-content: center;
+        }
+
+        .sec-head.center .sec-desc {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ─── BENTO FEATURES ─── */
+        .bento {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            grid-auto-rows: minmax(200px, auto);
+            gap: 18px;
+        }
+
+        .bento-card {
+            position: relative;
+            background: var(--bg-2);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 28px;
+            overflow: hidden;
+            transition: border-color .3s, transform .3s;
+        }
+
+        .bento-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 106, 26, .08), transparent 40%);
+            opacity: 0;
+            transition: opacity .3s;
+            pointer-events: none;
+        }
+
+        .bento-card:hover {
+            border-color: var(--line-2);
+        }
+
+        .bento-card:hover::before {
+            opacity: 1;
+        }
+
+        .bento-card.span-3 { grid-column: span 3; }
+        .bento-card.span-2 { grid-column: span 2; }
+        .bento-card.span-4 { grid-column: span 4; }
+        .bento-card.span-6 { grid-column: span 6; }
+
+        .bento-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--accent-soft);
+            border: 1px solid rgba(255, 106, 26, .25);
+            display: grid;
+            place-items: center;
+            color: var(--accent);
+            font-size: 1.3rem;
+            margin-bottom: 22px;
+        }
+
+        .bento-card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .bento-card p {
+            color: var(--text-2);
+            font-size: .95rem;
+        }
+
+        .bento-quote {
+            background: linear-gradient(135deg, var(--bg-2), #1a1a1f);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .bento-quote .quote {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 500;
+            line-height: 1.3;
+            color: var(--text);
+            margin-bottom: 24px;
+        }
+
+        .bento-quote .quote .accent {
+            color: var(--accent);
+        }
+
+        .master-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .avatar-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), #c0420a);
+            display: grid;
+            place-items: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            color: #fff;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .master-name {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+
+        .master-title {
+            color: var(--text-3);
+            font-size: .82rem;
+        }
+
+        /* ABOUT */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-img-wrap {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            border: 1px solid var(--line);
+        }
+
+        .about-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-img-wrap::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 10, 12, .9), transparent 40%);
+        }
+
+        .about-img-overlay {
+            position: absolute;
+            bottom: 24px;
+            left: 24px;
+            right: 24px;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+        }
+
+        .about-img-overlay .since {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            line-height: 1;
+            color: var(--accent);
+        }
+
+        .about-text p {
+            color: var(--text-2);
+            margin-bottom: 18px;
+            line-height: 1.75;
+        }
+
+        .about-text p strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* ─── SERVICES ─── */
+        .services-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 40% at 20% 20%, rgba(255, 106, 26, .08), transparent 50%),
+                radial-gradient(ellipse 60% 40% at 80% 80%, rgba(255, 106, 26, .06), transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .machine-card {
+            background: var(--bg-2);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: pointer;
+            transition: border-color .3s, transform .3s, background .3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .machine-card:hover {
+            border-color: rgba(255, 106, 26, .3);
+            transform: translateY(-4px);
+        }
+
+        .machine-card.active {
+            border-color: var(--accent);
+            background: linear-gradient(180deg, rgba(255, 106, 26, .05), var(--bg-2));
+        }
+
+        .machine-head {
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            gap: 14px;
+        }
+
+        .machine-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            line-height: 1;
+            color: var(--text-3);
+            transition: color .3s;
+        }
+
+        .machine-card.active .machine-num,
+        .machine-card:hover .machine-num {
+            color: var(--accent);
+        }
+
+        .machine-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-top: 10px;
+            line-height: 1.25;
+        }
+
+        .machine-tag {
+            color: var(--text-3);
+            font-size: .82rem;
+            margin-top: 6px;
+            font-style: italic;
+        }
+
+        .machine-chev {
+            color: var(--text-3);
+            transition: transform .3s, color .3s;
+            flex-shrink: 0;
+        }
+
+        .machine-card.active .machine-chev {
+            transform: rotate(180deg);
+            color: var(--accent);
+        }
+
+        .machine-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .5s ease;
+        }
+
+        .machine-card.active .machine-body {
+            max-height: 1200px;
+        }
+
+        .machine-body-inner {
+            padding: 0 24px 24px;
+            border-top: 1px solid var(--line);
+        }
+
+        .machine-body-inner p {
+            color: var(--text-2);
+            font-size: .9rem;
+            margin: 18px 0 16px;
+            line-height: 1.7;
+        }
+
+        .machine-section-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .72rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            margin: 18px 0 10px;
+        }
+
+        .machine-section-label i {
+            font-size: .9rem;
+        }
+
+        .machine-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .machine-list li {
+            position: relative;
+            padding-left: 22px;
+            color: var(--text-2);
+            font-size: .87rem;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        .machine-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 11px;
+            width: 12px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        /* ─── PROCESS TIMELINE ─── */
+        .process-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent, rgba(255, 106, 26, .03), transparent);
+            pointer-events: none;
+        }
+
+        .timeline {
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, transparent, var(--line) 10%, var(--line) 90%, transparent);
+            transform: translateX(-50%);
+        }
+
+        .timeline-progress {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent), transparent);
+            transform: translateX(-50%);
+            height: 0;
+            transition: height .1s linear;
+            z-index: 1;
+        }
+
+        .step {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 80px 1fr;
+            gap: 0;
+            margin-bottom: 36px;
+        }
+
+        .step:nth-child(even) .step-card {
+            grid-column: 3;
+        }
+
+        .step:nth-child(odd) .step-card {
+            grid-column: 1;
+            text-align: right;
+        }
+
+        .step-marker {
+            grid-column: 2;
+            display: grid;
+            place-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-dot {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 2px solid var(--line);
+            display: grid;
+            place-items: center;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            color: var(--text-3);
+            transition: border-color .3s, color .3s, box-shadow .3s, background .3s;
+        }
+
+        .step.active .step-dot {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+            box-shadow: 0 0 0 6px rgba(255, 106, 26, .15);
+        }
+
+        .step-card {
+            background: var(--bg-2);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: border-color .3s, transform .3s;
+        }
+
+        .step-card:hover {
+            border-color: var(--line-2);
+            transform: translateY(-2px);
+        }
+
+        .step-card h4 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .step-card p {
+            color: var(--text-2);
+            font-size: .92rem;
+            line-height: 1.65;
+        }
+
+        /* ─── GALLERY ─── */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .gal {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            aspect-ratio: 3 / 2;
+            border: 1px solid var(--line);
+            background: var(--bg-3);
+        }
+
+        .gal img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .8s ease;
+        }
+
+        .gal:hover img {
+            transform: scale(1.05);
+        }
+
+        /* ─── FAQ ─── */
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: var(--bg-2);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: border-color .3s;
+        }
+
+        .faq-item.open {
+            border-color: rgba(255, 106, 26, .35);
+        }
+
+        .faq-q {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 22px 26px;
+            cursor: pointer;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 500;
+            font-size: 1.05rem;
+            color: var(--text);
+            user-select: none;
+            transition: color .3s;
+        }
+
+        .faq-item.open .faq-q {
+            color: var(--accent);
+        }
+
+        .faq-q-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .04);
+            display: grid;
+            place-items: center;
+            color: var(--text-2);
+            transition: background .3s, color .3s, transform .3s;
+            flex-shrink: 0;
+        }
+
+        .faq-item.open .faq-q-icon {
+            background: var(--accent);
+            color: #fff;
+            transform: rotate(45deg);
+        }
+
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .4s ease;
+        }
+
+        .faq-item.open .faq-a {
+            max-height: 400px;
+        }
+
+        .faq-a-inner {
+            padding: 0 26px 24px;
+            color: var(--text-2);
+            font-size: .95rem;
+            line-height: 1.75;
+        }
+
+        /* ─── CONTACT ─── */
+        .contact-card {
+            background: linear-gradient(135deg, var(--bg-2), var(--bg-3));
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            padding: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 106, 26, .12), transparent 60%);
+            pointer-events: none;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            position: relative;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .contact-row {
+            display: flex;
+            gap: 16px;
+            align-items: start;
+        }
+
+        .contact-row-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid var(--line);
+            display: grid;
+            place-items: center;
+            color: var(--accent);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-row-label {
+            font-size: .75rem;
+            color: var(--text-3);
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .contact-row-val {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 500;
+            font-size: 1.05rem;
+            color: var(--text);
+        }
+
+        .contact-row-val:hover {
+            color: var(--accent);
+        }
+
+        .big-phone {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--text);
+            line-height: 1;
+            margin-bottom: 24px;
+            letter-spacing: .02em;
+            display: inline-block;
+        }
+
+        .big-phone:hover {
+            color: var(--accent);
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 50px 0 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 24px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            font-size: .82rem;
+            color: var(--text-3);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* MOBILE STICKY CTA */
+        .sticky-cta {
+            display: none;
+            position: fixed;
+            bottom: 16px;
+            left: 16px;
+            right: 16px;
+            z-index: 99;
+            background: var(--accent);
+            color: #fff;
+            padding: 14px 18px;
+            border-radius: 14px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            box-shadow: 0 12px 28px rgba(255, 106, 26, .45);
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* REVEAL ANIMATIONS */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity .9s cubic-bezier(.2, .8, .2, 1), transform .9s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .reveal.in {
+            opacity: 1;
+            transform: none;
+        }
+
+        .reveal-stagger > * {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity .8s cubic-bezier(.2, .8, .2, 1), transform .8s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .reveal-stagger.in > * {
+            opacity: 1;
+            transform: none;
+        }
+
+        .reveal-stagger.in > *:nth-child(1) { transition-delay: 0s; }
+        .reveal-stagger.in > *:nth-child(2) { transition-delay: .07s; }
+        .reveal-stagger.in > *:nth-child(3) { transition-delay: .14s; }
+        .reveal-stagger.in > *:nth-child(4) { transition-delay: .21s; }
+        .reveal-stagger.in > *:nth-child(5) { transition-delay: .28s; }
+        .reveal-stagger.in > *:nth-child(6) { transition-delay: .35s; }
+        .reveal-stagger.in > *:nth-child(7) { transition-delay: .42s; }
+        .reveal-stagger.in > *:nth-child(8) { transition-delay: .49s; }
+        .reveal-stagger.in > *:nth-child(9) { transition-delay: .56s; }
+        .reveal-stagger.in > *:nth-child(10) { transition-delay: .63s; }
+        .reveal-stagger.in > *:nth-child(11) { transition-delay: .70s; }
+        .reveal-stagger.in > *:nth-child(12) { transition-delay: .77s; }
+
+        /* ─── MOBILE MENU base ─── */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            inset: 70px 16px auto 16px;
+            background: rgba(10, 10, 12, .96);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 12px;
+            flex-direction: column;
+            gap: 4px;
+            z-index: 99;
+            max-height: calc(100vh - 90px);
+            overflow-y: auto;
+        }
+
+        .mobile-menu a {
+            padding: 14px 16px;
+            border-radius: 10px;
+            color: var(--text);
+            font-weight: 500;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+        }
+
+        .mobile-menu a:hover, .mobile-menu a:active { background: rgba(255, 255, 255, .05); }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1100px) {
+            .sec { padding: 100px 0; }
+            .container { padding: 0 22px; }
+        }
+
+        @media (max-width: 992px) {
+            .hero-grid, .about-grid, .contact-grid, .faq-grid {
+                grid-template-columns: 1fr;
+                gap: 44px;
+            }
+
+            .hero-visual {
+                max-height: 460px;
+                margin: 0 auto;
+                width: min(100%, 460px);
+            }
+
+            .bento-card.span-3, .bento-card.span-4 { grid-column: span 6; }
+
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+
+            .contact-card { padding: 44px 32px; }
+
+            .nav-phone span { display: none; }
+            .nav-phone { padding: 10px 14px; }
+        }
+
+        @media (max-width: 768px) {
+            html { -webkit-text-size-adjust: 100%; }
+
+            .container { padding: 0 18px; }
+            .sec { padding: 72px 0; }
+
+            .nav { padding: 14px 0; }
+            .nav.scrolled { padding: 10px 0; }
+            .nav-links { display: none; }
+            .nav-toggle { display: grid; place-items: center; transition: transform .25s, background .25s; }
+            .nav-toggle.open { background: var(--accent); border-color: var(--accent); color: #fff; transform: rotate(90deg); }
+            .nav-toggle.open ~ .mobile-menu { display: flex; }
+            .nav-phone { display: none; }
+
+            .brand-text { font-size: .95rem; }
+            .brand-text small { font-size: .58rem; }
+            .brand-mark { width: 32px; height: 32px; }
+
+            .hero { padding: 100px 0 50px; min-height: auto; }
+            .hero-grid { gap: 36px; }
+            .hero h1 { font-size: clamp(2.1rem, 9vw, 3.4rem); }
+            .hero-sub { font-size: 1rem; margin-bottom: 28px; }
+            .hero-cta { gap: 10px; margin-bottom: 32px; }
+            .hero-cta .btn { width: 100%; justify-content: center; }
+            .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 14px; padding-top: 24px; }
+            .stat-num { font-size: 1.5rem; }
+            .stat-label { font-size: .68rem; letter-spacing: .03em; }
+
+            .hero-visual { max-height: 380px; aspect-ratio: 1 / 1; }
+            .floating-tag { padding: 10px 12px; font-size: .78rem; }
+            .floating-tag-1 { right: -8px; top: -6px; }
+            .floating-tag-2 { left: -8px; bottom: -6px; }
+
+            .marquee { padding: 16px 0; }
+            .marquee-track { gap: 36px; }
+            .marquee-item { font-size: .82rem; gap: 14px; }
+
+            .sec-head { margin-bottom: 40px; }
+            .sec-title { font-size: clamp(1.7rem, 6vw, 2.4rem); }
+            .sec-desc { font-size: .98rem; }
+            .eyebrow { font-size: .72rem; letter-spacing: .15em; }
+
+            .bento { grid-template-columns: 1fr; grid-auto-rows: auto; gap: 14px; }
+            .bento-card,
+            .bento-card.span-2,
+            .bento-card.span-3,
+            .bento-card.span-4 { grid-column: 1 / -1; padding: 24px; }
+            .bento-card h3 { font-size: 1.2rem; }
+            .bento-quote .quote { font-size: 1.3rem; }
+
+            .about-img-wrap { aspect-ratio: 4/3; max-height: 380px; }
+            .about-img-overlay .since { font-size: 3rem; }
+
+            .services-grid { grid-template-columns: 1fr; gap: 12px; }
+            .machine-head { padding: 20px; }
+            .machine-num { font-size: 1.7rem; }
+            .machine-title { font-size: .98rem; }
+            .machine-body-inner { padding: 0 20px 20px; }
+
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .gal { border-radius: 12px; }
+
+            .timeline::before { left: 22px; }
+            .timeline-progress { left: 22px; }
+            .step { grid-template-columns: 44px 1fr; gap: 14px; margin-bottom: 22px; }
+            .step:nth-child(even) .step-card,
+            .step:nth-child(odd) .step-card { grid-column: 2; text-align: left; }
+            .step-marker { grid-column: 1; }
+            .step-dot { width: 44px; height: 44px; font-size: 1.1rem; }
+            .step-card { padding: 18px; }
+            .step-card h4 { font-size: 1.05rem; }
+            .step-card p { font-size: .88rem; }
+
+            .faq-q { padding: 18px 20px; font-size: .98rem; }
+            .faq-a-inner { padding: 0 20px 20px; font-size: .9rem; }
+
+            .contact-card { padding: 32px 22px; border-radius: 18px; }
+            .big-phone { font-size: 2.6rem; }
+            .contact-grid .btn { width: 100%; justify-content: center; }
+            .contact-row-icon { width: 40px; height: 40px; }
+
+            .footer-grid { flex-direction: column; align-items: flex-start; gap: 20px; }
+            .footer-bottom { flex-direction: column; gap: 8px; }
+
+            .sticky-cta { display: flex; }
+            footer { padding-bottom: 90px; }
+
+            .btn { min-height: 44px; }
+
+            /* Disable cursor-following spotlight on touch — saves battery, prevents jank */
+            .spot { display: none; }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 0 16px; }
+            .sec { padding: 60px 0; }
+
+            .hero { padding: 94px 0 40px; }
+            .hero h1 { font-size: clamp(1.9rem, 10vw, 2.6rem); }
+            .badge { font-size: .72rem; padding: 5px 12px 5px 6px; }
+            .hero-visual { max-height: 320px; }
+            .floating-tag { padding: 8px 10px; font-size: .72rem; gap: 8px; }
+            .floating-tag i { font-size: 1rem; }
+
+            .hero-stats { gap: 10px; }
+            .stat-num { font-size: 1.3rem; }
+            .stat-label { font-size: .62rem; }
+
+            .sec-title { font-size: clamp(1.5rem, 7vw, 2rem); }
+
+            .bento-card { padding: 20px; }
+            .bento-icon { width: 40px; height: 40px; font-size: 1.1rem; margin-bottom: 16px; }
+
+            .gallery-grid { gap: 10px; }
+
+            .machine-head { padding: 18px; }
+            .machine-num { font-size: 1.5rem; }
+            .machine-list li { font-size: .82rem; }
+
+            .contact-card { padding: 26px 18px; }
+            .big-phone { font-size: 2.1rem; }
+
+            .step-dot { width: 40px; height: 40px; font-size: 1rem; }
+            .timeline::before, .timeline-progress { left: 20px; }
+            .step { grid-template-columns: 40px 1fr; }
+
+            .sticky-cta { padding: 12px 14px; font-size: .92rem; bottom: 12px; left: 12px; right: 12px; }
+
+            .brand-text small { display: none; }
+        }
+
+        /* Landscape phones — give the hero some breathing room */
+        @media (max-height: 480px) and (orientation: landscape) {
+            .hero { min-height: auto; padding: 100px 0 40px; }
+            .hero-visual { max-height: 240px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+            .marquee-track { animation: none !important; }
+            .badge-dot::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="grid-bg"></div>
+    <div class="noise"></div>
+    <div class="spot" id="spot"></div>
+
+    <!-- NAV -->
+    <nav class="nav" id="nav">
+        <div class="container nav-inner">
+            <a href="#hero" class="brand">
+                <div class="brand-mark"><i class="bi bi-gear-fill"></i></div>
+                <div class="brand-text">
+                    TELLİOĞLU
+                    <small>TEKNİK SERVİS</small>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about">Hakkımızda</a></li>
+                <li><a href="#services">Servisler</a></li>
+                <li><a href="#process">Süreç</a></li>
+                <li><a href="#gallery">Galeri</a></li>
+                <li><a href="#faq">SSS</a></li>
+            </ul>
+            <a href="tel:05068108806" class="btn btn-primary nav-phone">
+                <i class="bi bi-telephone-fill"></i>
+                <span>0(506) 810 88 06</span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Menü">
+                <i class="bi bi-list" style="font-size:1.4rem;"></i>
+            </button>
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="#about">Hakkımızda</a>
+                <a href="#services">Servisler</a>
+                <a href="#process">Süreç</a>
+                <a href="#gallery">Galeri</a>
+                <a href="#faq">SSS</a>
+                <a href="#contact">İletişim</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div>
+                    <div class="badge reveal">
+                        <span class="badge-dot"><i class="bi bi-geo-alt-fill"></i></span>
+                        Siteler · Ankara — Sahada Hizmet
+                    </div>
+                    <h1 class="reveal">
+                        Ağaç İşleme<br>
+                        <span class="accent">Makinelerinizin</span><br>
+                        Usta Eli.
+                    </h1>
+                    <p class="hero-sub reveal">
+                        Marangozhaneden seri üretim fabrikasına, küçük atölyeden büyük mobilya tesisine kadar; arıza,
+                        bakım, revizyon ve yedek parça ihtiyaçlarınızda <strong style="color:var(--text);">30+ yıllık
+                        tecrübeyle</strong> bizzat yanınızdayım.
+                    </p>
+                    <div class="hero-cta reveal">
+                        <a href="tel:05068108806" class="btn btn-primary btn-lg">
+                            <i class="bi bi-telephone-fill"></i> 0(506) 810 88 06
+                        </a>
+                        <a href="#services" class="btn btn-ghost btn-lg">
+                            12 Servis Kategorisi <i class="bi bi-arrow-down-right"></i>
+                        </a>
+                    </div>
+                    <div class="hero-stats reveal">
+                        <div>
+                            <div class="stat-num" data-count="30">0<span class="plus">+</span></div>
+                            <div class="stat-label">YIL TECRÜBE</div>
+                        </div>
+                        <div>
+                            <div class="stat-num" data-count="12">0</div>
+                            <div class="stat-label">MAKİNE KATEGORİSİ</div>
+                        </div>
+                        <div>
+                            <div class="stat-num">1<span class="plus">.</span></div>
+                            <div class="stat-label">TEK MUHATAP</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-img-card hero-img-2">
+                        <img src="2_20260421_174143_0001.jpg" alt="Dikey freze makinesi servis">
+                    </div>
+                    <div class="hero-img-card hero-img-3">
+                        <img src="3_20260421_174143_0002.jpg" alt="Atölye servis">
+                    </div>
+                    <div class="hero-img-card hero-img-1">
+                        <img src="1_20260421_174143_0000.jpg" alt="Yatar daire testere makinesi">
+                    </div>
+                    <div class="floating-tag floating-tag-1">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                        <div>
+                            <div style="font-weight:600;">Aynı Gün Teşhis</div>
+                            <div style="color:var(--text-3);font-size:.72rem;">Üretim duruşu yok</div>
+                        </div>
+                    </div>
+                    <div class="floating-tag floating-tag-2">
+                        <i class="bi bi-patch-check-fill"></i>
+                        <div>
+                            <div style="font-weight:600;">Garantili İşçilik</div>
+                            <div style="color:var(--text-3);font-size:.72rem;">Kalibre teslim</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee">
+        <div class="marquee-track" id="marquee">
+            <!-- filled by JS -->
+        </div>
+    </div>
+
+    <!-- FEATURES (BENTO) -->
+    <section class="sec" id="features">
+        <div class="container">
+            <div class="sec-head reveal">
+                <span class="eyebrow">Neden Tellioğlu</span>
+                <h2 class="sec-title">Sadece tamir değil; <span class="accent">üretime hazır</span> teslim.</h2>
+                <p class="sec-desc">Makineye dokunan her el iz bırakır. Önemli olan o izin <strong
+                        style="color:var(--text);">üretim hattınızda kazandırması.</strong></p>
+            </div>
+            <div class="bento reveal-stagger">
+                <div class="bento-card span-2">
+                    <div class="bento-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                    <h3>Hızlı Müdahale</h3>
+                    <p>Aynı gün teşhis, en kısa sürede tamir. Üretim kaybınızı minimuma indiriyorum.</p>
+                </div>
+                <div class="bento-card span-2">
+                    <div class="bento-icon"><i class="bi bi-patch-check-fill"></i></div>
+                    <h3>Ustalık Garantisi</h3>
+                    <p>Yılların tezgah başı tecrübesi. Her cıvatanın yerini bilen bir usta eli.</p>
+                </div>
+                <div class="bento-card span-2">
+                    <div class="bento-icon"><i class="bi bi-rulers"></i></div>
+                    <h3>Kalibre Teslim</h3>
+                    <p>Makinenizi sadece tamir etmiyor; ölçüsünde, gönyesinde ve ayarında teslim ediyorum.</p>
+                </div>
+                <div class="bento-card span-3 bento-quote">
+                    <div class="quote">"Durmuş makineye <span class="accent">nefes</span>, duran üretime
+                        <span class="accent">hareket.</span>"</div>
+                    <div class="master-row">
+                        <div class="avatar-circle">HT</div>
+                        <div>
+                            <div class="master-name">Hüseyin TELLİOĞLU</div>
+                            <div class="master-title">Makine Teknik Servis Ustası · Siteler / Ankara</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bento-card span-3">
+                    <div class="bento-icon"><i class="bi bi-tools"></i></div>
+                    <h3>Tek Muhatap, Tüm Makineler</h3>
+                    <p>Belirli bir markanın yetkili servisi değilim; tam da bu yüzden atölyenizdeki yatar daire
+                        testereden kaplama presine kadar bütün makineler için tek muhatap olabiliyorum.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="sec" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img-wrap reveal">
+                    <img src="2_20260421_174143_0001.jpg" alt="Hüseyin Tellioğlu - usta">
+                    <div class="about-img-overlay">
+                        <div>
+                            <div style="font-size:.75rem;color:rgba(255,255,255,.7);letter-spacing:.15em;text-transform:uppercase;">SİTELER · ANKARA</div>
+                            <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.2rem;margin-top:4px;">Hüseyin TELLİOĞLU</div>
+                        </div>
+                        <div class="since">'90</div>
+                    </div>
+                </div>
+                <div class="about-text reveal">
+                    <span class="eyebrow">Hakkımızda</span>
+                    <h2 class="sec-title">Bir ömrü <span class="accent">bu makinelere</span> verdim.</h2>
+                    <p style="margin-top:18px;">Siteler Ankara'da onlarca yıldır ağaç işleme makinelerinin teknik
+                        servisi, bakımı ve tamiri ile uğraşan tecrübeli bir ustayım. <strong>1990'ların başından bugüne
+                        kadar</strong> yerli üretim marangoz makinelerinin hepsine elim değdi; hangi markanın hangi
+                        modeli olursa olsun, arızasını sesinden tanıyacak bir birikim edindim.</p>
+                    <p>Yatar daire testereden ebatlama makinesine, şerit testereden kaplama presine kadar her makineye
+                        aynı titizlikle dokunuyor, tamir ettiğim makineyi <strong>kalibre edilmiş ve üretime hazır
+                        şekilde</strong> teslim ediyorum.</p>
+                    <p style="color:var(--text-3);font-style:italic;">İşim, aynı zamanda mesleğim ve sevdam.</p>
+                    <a href="#contact" class="btn btn-ghost btn-lg" style="margin-top:8px;">
+                        Tanışalım <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="sec" id="services" style="background:var(--bg-2);">
+        <div class="services-bg"></div>
+        <div class="container">
+            <div class="sec-head center reveal">
+                <span class="eyebrow">Hizmet Kategorileri</span>
+                <h2 class="sec-title">Servis verdiğim <span class="accent">12 makine</span> kategorisi.</h2>
+                <p class="sec-desc">Yerli üretim ağaç işleme makineleri sektöründe tüm ana makine gruplarında teknik
+                    servis, bakım ve tamir hizmeti veriyorum. Kart üzerine tıklayarak yaptığım servis kapsamını ve
+                    arıza belirtilerini inceleyebilirsiniz.</p>
+            </div>
+            <div class="services-grid reveal-stagger" id="machineGrid"></div>
+        </div>
+    </section>
+
+    <!-- PROCESS TIMELINE -->
+    <section class="sec" id="process">
+        <div class="process-bg"></div>
+        <div class="container">
+            <div class="sec-head center reveal">
+                <span class="eyebrow">Servis Sürecim</span>
+                <h2 class="sec-title">Her makinenin arkasında bir <span class="accent">süreç</span>, her sürecin
+                    arkasında bir <span class="accent">söz</span> vardır.</h2>
+                <p class="sec-desc">İlk telefondan teslim anına kadar şeffaf, planlı ve onaya bağlı bir akış izliyorum.
+                    Sürpriz maliyet yok; her adımda haberdarsınız.</p>
+            </div>
+            <div class="timeline" id="timeline">
+                <div class="timeline-progress" id="timelineProgress"></div>
+                <div class="step">
+                    <div class="step-card">
+                        <h4>Arıza Bildirimi</h4>
+                        <p>Telefon veya WhatsApp üzerinden bana ulaşırsınız. Makine tipi, arıza belirtileri ve adres
+                            bilgilerinizi paylaşırsınız. Mümkünse kısa bir ses veya video kaydı, ön teşhise büyük katkı
+                            sağlar.</p>
+                    </div>
+                    <div class="step-marker"><div class="step-dot">01</div></div>
+                </div>
+                <div class="step">
+                    <div class="step-marker"><div class="step-dot">02</div></div>
+                    <div class="step-card">
+                        <h4>Ön Değerlendirme</h4>
+                        <p>Tarif ettiğiniz belirtilere dayanarak ilk tahmini teşhisi kuruyorum. Bu aşamada size; tahmini
+                            süre, olası yedek parça ihtiyacı ve maliyet bandı hakkında sözlü ön bilgi veriyorum.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-card">
+                        <h4>Saha Ziyareti</h4>
+                        <p>Yerinde müdahale edilebilecek bir arıza ise, belirlenen saatte atölyenize bizzat gelirim.
+                            Gerekli durumlarda makineyi kendi servis atölyeme de transfer edebiliyoruz.</p>
+                    </div>
+                    <div class="step-marker"><div class="step-dot">03</div></div>
+                </div>
+                <div class="step">
+                    <div class="step-marker"><div class="step-dot">04</div></div>
+                    <div class="step-card">
+                        <h4>Tam Teşhis ve Teklif</h4>
+                        <p>Fiziki incelemeden sonra bütün tespitlerimi size sunuyorum. İşçilik, parça, yol bedeli,
+                            toplam süre ve varsa ek maliyet kalemleri açık şekilde belirtiliyor. Onayınız olmadan hiçbir
+                            işleme geçmiyorum.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-card">
+                        <h4>Müdahale ve Tamir</h4>
+                        <p>Onay verdiğiniz kapsamda tamir başlar. Süreç boyunca, önemli bir bulgu veya ek gelişme olursa
+                            sizinle haberleşiyor; aniden maliyete eklenen işlemler yapmıyorum.</p>
+                    </div>
+                    <div class="step-marker"><div class="step-dot">05</div></div>
+                </div>
+                <div class="step">
+                    <div class="step-marker"><div class="step-dot">06</div></div>
+                    <div class="step-card">
+                        <h4>Kalibrasyon ve Test</h4>
+                        <p>Tamir sonrası makine yalnızca çalıştırılmakla bırakılmaz; kalibre edilir ve gerçek iş parçası
+                            üzerinde test edilir. Ölçü hassasiyeti, yüzey kalitesi, ses seviyesi ve emniyet sistemleri
+                            tek tek kontrol edilir.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-card">
+                        <h4>Teslimat</h4>
+                        <p>Makineniz çalışır ve kalibre edilmiş halde teslim edilir. Yapılan tüm işlemler ve değişen
+                            parçalar size aktarılır. Operatörünüze, varsa yeni bir bakım önerisi bizzat anlatılır.</p>
+                    </div>
+                    <div class="step-marker"><div class="step-dot">07</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="sec" id="gallery" style="background:var(--bg-2);">
+        <div class="container">
+            <div class="sec-head reveal">
+                <h2 class="sec-title"><span class="accent">Galeri</span></h2>
+            </div>
+            <div class="gallery-grid reveal-stagger">
+                <div class="gal">
+                    <img src="1_20260421_174143_0000.jpg" alt="Atölye görseli 1" loading="lazy">
+                </div>
+                <div class="gal">
+                    <img src="2_20260421_174143_0001.jpg" alt="Atölye görseli 2" loading="lazy">
+                </div>
+                <div class="gal">
+                    <img src="3_20260421_174143_0002.jpg" alt="Atölye görseli 3" loading="lazy">
+                </div>
+                <div class="gal">
+                    <img src="4_20260421_174143_0003.jpg" alt="Atölye görseli 4" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="sec" id="faq">
+        <div class="container">
+            <div class="faq-grid">
+                <div class="reveal">
+                    <span class="eyebrow">SSS</span>
+                    <h2 class="sec-title">Sıkça sorulan <span class="accent">sorular.</span></h2>
+                    <p class="sec-desc" style="margin-top:18px;">İlk arama öncesi merak ettiğiniz tüm konular. Cevabını
+                        bulamadığınız bir soru için doğrudan arayın — bizzat ben açıyorum.</p>
+                    <a href="tel:05068108806" class="btn btn-primary btn-lg" style="margin-top:24px;">
+                        <i class="bi bi-telephone-fill"></i> Hemen Sorun
+                    </a>
+                </div>
+                <div class="faq-list reveal-stagger" id="faqList"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="sec" id="contact">
+        <div class="container">
+            <div class="contact-card reveal">
+                <div class="contact-grid">
+                    <div>
+                        <span class="eyebrow">İletişim</span>
+                        <h2 class="sec-title">Makineniz <span class="accent">durdu mu?</span><br>Beklemeyin.</h2>
+                        <p class="sec-desc" style="margin:18px 0 28px;">Her dakika üretim kaybı demek. Aşağıdaki telefon
+                            numarasından bana ulaşabilir, adresime bizzat gelebilirsiniz.</p>
+                        <a href="tel:05068108806" class="big-phone">0(506) 810 88 06</a>
+                        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                            <a href="tel:05068108806" class="btn btn-primary btn-lg">
+                                <i class="bi bi-telephone-fill"></i> Şimdi Ara
+                            </a>
+                            <a href="https://wa.me/905068108806" target="_blank" rel="noopener"
+                                class="btn btn-ghost btn-lg">
+                                <i class="bi bi-whatsapp"></i> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                    <div class="contact-info">
+                        <div class="contact-row">
+                            <div class="contact-row-icon"><i class="bi bi-person-fill"></i></div>
+                            <div>
+                                <div class="contact-row-label">Usta</div>
+                                <div class="contact-row-val">Hüseyin TELLİOĞLU</div>
+                            </div>
+                        </div>
+                        <div class="contact-row">
+                            <div class="contact-row-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                            <div>
+                                <div class="contact-row-label">Hizmet Bölgesi</div>
+                                <div class="contact-row-val">Siteler, Ankara</div>
+                                <div style="color:var(--text-3);font-size:.85rem;margin-top:4px;">Tüm Ankara ve yakın
+                                    illere sahada hizmet</div>
+                            </div>
+                        </div>
+                        <div class="contact-row">
+                            <div class="contact-row-icon"><i class="bi bi-clock-fill"></i></div>
+                            <div>
+                                <div class="contact-row-label">Müdahale Süresi</div>
+                                <div class="contact-row-val">Aynı gün teşhis</div>
+                                <div style="color:var(--text-3);font-size:.85rem;margin-top:4px;">En kısa sürede tamir
+                                </div>
+                            </div>
+                        </div>
+                        <div class="contact-row">
+                            <div class="contact-row-icon"><i class="bi bi-tools"></i></div>
+                            <div>
+                                <div class="contact-row-label">Hizmet Kapsamı</div>
+                                <div class="contact-row-val">Arıza tespiti · Bakım · Revizyon</div>
+                                <div style="color:var(--text-3);font-size:.85rem;margin-top:4px;">Yedek parça ·
+                                    Kalibrasyon · Danışmanlık</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <a href="#hero" class="brand">
+                    <div class="brand-mark"><i class="bi bi-gear-fill"></i></div>
+                    <div class="brand-text">
+                        TELLİOĞLU
+                        <small>TEKNİK SERVİS</small>
+                    </div>
+                </a>
+                <div style="display:flex;gap:18px;flex-wrap:wrap;">
+                    <a href="#services" style="color:var(--text-2);font-size:.9rem;">Servisler</a>
+                    <a href="#process" style="color:var(--text-2);font-size:.9rem;">Süreç</a>
+                    <a href="#faq" style="color:var(--text-2);font-size:.9rem;">SSS</a>
+                    <a href="#contact" style="color:var(--text-2);font-size:.9rem;">İletişim</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>© <span id="year"></span> Tellioğlu Teknik Servis · Siteler, Ankara</div>
+                <div>Ağaç İşleme Makineleri · Bakım · Onarım · <a href="tel:05068108806"
+                        style="color:var(--accent);">0(506) 810 88 06</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="tel:05068108806" class="sticky-cta">
+        <i class="bi bi-telephone-fill"></i> Hemen Ara · 0(506) 810 88 06
+    </a>
+
+    <script>
+        /* ─── DATA: 12 MACHINES (corrected from docx) ─── */
+        const machines = [
+            {
+                num: '01', name: 'Yatar Daire Testere Makineleri', tag: 'Atölyenin kesimden sorumlu ilk ve en sadık makinesi.',
+                icon: 'bi-disc',
+                desc: 'Kerestenin boylu boyunca kesildiği, pervaz ve lata ebatlamanın yapıldığı bu makineler, bir ağaç işleme atölyesinin en çok çalıştırılan ekipmanlarıdır. Sürekli yük altında çalıştıkları için testere milinden başlayarak kayış gergi sistemine, yatar mekanizmasından durdurucu ayaklarına kadar sistematik aşınma yaşarlar.',
+                servis: ['Testere mili rulmanlarının kontrolü ve değişimi', 'Yatar mekanizma gergi kayışlarının yenilenmesi, pim ve mafsal ayarları', 'Koruma kapakları, mikro şalter ve ayak pedalı elektrik tesisatının gözden geçirilmesi', 'Kesim açısı kalibrasyonu (90° ve 45° ayarları)', 'Motor fırça ve rulman bakımı, motor sargı kontrolü', 'Yedek parça değişimi (bıçak flanşı, mil burcu, durdurucu kızak)', 'Toz emiş sistemi bağlantılarının kontrolü'],
+                ariz: ['Kesimde titreme, bıçakta yalpa veya izli kesim', 'Yatar kolunu indirirken takılma, sert dönüş veya yaylanmama', 'Anormal çalışma sesi, mil tarafından gelen uğultu', 'Motor ısınması, koruma şalterinin sık sık atması', 'Kesim ölçüsünün milimetrik kaçması, gönyesinde bozulma']
+            },
+            {
+                num: '02', name: 'Şerit Testere Makineleri', tag: 'Kavisli kesimin, kalın kerestenin ve inceliğin makinesi.',
+                icon: 'bi-bezier2',
+                desc: 'Bir şerit testere, ağaç işleme atölyesinde diğer makinelerin yapamadığı işleri yapar: kalın tomruğun dilimlenmesi, kavisli parçaların kesimi, hassas şablon işleri. Volan kasnaklarının balansından, bıçak kılavuzlarının ayarına, şerit gerilim basıncından masa açısına kadar on ayrı noktanın aynı anda doğru olmasına bağlıdır.',
+                servis: ['Alt ve üst volan kasnak balans kontrolü ve yüzey bakımı', 'Bıçak kılavuzları (rulmanlı veya plastik) ayar ve değişimi', 'Şerit gerilim yayının kontrolü, gerilim skalası kalibrasyonu', 'Masa 90° ve eğim açısı ayarı, durdurucu lineer çizgi doğrulama', 'Kasnak lastiklerinin (bant) değişimi', 'Motor şase titreşim sönümleyicilerinin gözden geçirilmesi', 'Toz atımı ve alt kasnak temizlik tahsisi'],
+                ariz: ['Bıçak sürekli yuvarlandığı tarafa kaçıyor veya yana yatıyor', 'Kavisli kesimde dalgalı yüzey, bıçak aşağıda salınım yapıyor', 'Volanlarda gözle görülür titreşim, şase sallanması', 'Bıçak kasnağı üzerinde kaymıyor veya aşırı öne/arkaya kaçıyor', 'Kasnak lastiklerinde görünür çatlak, yıpranma veya ayrılma']
+            },
+            {
+                num: '03', name: 'Kalınlık Makineleri', tag: 'Tahtaya milimetrik disiplin kazandıran makine.',
+                icon: 'bi-rulers',
+                desc: 'Kalınlık makinesi, bir atölyenin ölçü disiplininin temelidir. Tahtaların standart bir kalınlığa getirilmesi, seri üretimde ve birbirine yapışacak panellerde en kritik aşamadır. Bu makinenin masa üstü paralelliği, helikal veya düz bıçak kafasının salgısı, besleme silindirlerinin basıncı; ortaya çıkan tahtanın kalitesini doğrudan belirler.',
+                servis: ['Bıçak kafası dengeleme, bıçak değişimi ve eşit salgı ayarı', 'Masa yükseklik volanı dişli bakımı, paralellik kontrolü', 'Kauçuk ve çelik besleme silindirlerinin yüzey yenilenmesi', 'Anti-geri tepme tırnaklarının kontrolü ve serbest hareket testi', 'İlerletme redüktörü yağı değişimi, kayış gergisinin ayarı', 'Motor fırça ve rulman bakımı, stator kontrol', 'Dijital kalınlık göstergesi varsa kalibrasyonu'],
+                ariz: ['Çıkan tahtanın iki kenarında farklı kalınlık (masa paralel değil)', 'Yüzeyde dalgalı iz, dönüş başına belirgin çizgi', 'Tahta aşağıda kayarken silindirler tarafından tutulmuyor', 'Kalınlık volanı sert dönüyor, tıkanıklık sesi geliyor', 'Ayarladığınız ölçü ile çıkan ölçü arasında fark oluşmaya başlaması']
+            },
+            {
+                num: '04', name: 'Planya (Cumba) Makineleri', tag: 'Gönyelemenin ve düz yüzeyin kaynağı.',
+                icon: 'bi-layout-three-columns',
+                desc: 'Bir parçanın iki yüzeyinin tamamen düz ve birbirine dik hale getirilmesi; bütün birleştirme işlerinin temelidir. Planya makinesi bunu sağlayan temel ekipman olup, masa tablalarının hassas paralelliği, bıçak yüksekliği ve koruma kalkanlarının işlevselliği bir arada gerektirir.',
+                servis: ['Giriş ve çıkış masa tablalarının paralellik kontrolü ve sıfırlama', 'Bıçak kafası balansı, üç bıçak aynı yükseklikte ayarlanması', 'Yanal durdurucunun 90° gönye ayarı ve eğim mekanizması bakımı', 'Koruma kalkanı yayı ve otomatik kapanma fonksiyon kontrolü', 'Kayış gergisi ve motor rulman bakımı', 'Masa tablası yüzey taşlaması (gerekirse atölyede)', 'Toz emiş boğaz kısmının temizlik ve hava akış kontrolü'],
+                ariz: ['Planyadan çıkan tahta arkaya doğru incelmesi (çıkış masası düşük)', 'Planyadan çıkan tahta önden kalın bitmesi (giriş masası yüksek)', 'Yüzeyde üç bıçak izinin farklı belirginlikte çıkması', 'Koruma kalkanı geri dönmüyor veya tam kapanmıyor', '90° ayarında gönyesinden kaçan kenar oluşması']
+            },
+            {
+                num: '05', name: 'Dikey Freze ve Zıvana Makineleri', tag: 'Atölyenin detaydan sorumlu ustası.',
+                icon: 'bi-vector-pen',
+                desc: 'Pervazın yuvarlatılması, kenarlara profil açılması, zıvana kesme, kanal çekme gibi işler; bir marangoz atölyesinin işçilik imzasını oluşturan detaylardır. Yüksek devirde çalışan mil sisteminden ötürü en hassas dengede tutulması gereken ekipmanlardır. Mildeki minimum salgı dahi, iş parçasında net şekilde görünür.',
+                servis: ['Yüksek devir mili (spindle) rulman kontrolü, salgı testi ve rulman değişimi', 'Mil yüksekliği mekanizması, yağlama ve kilitleme sistemi bakımı', 'Çoklu devir kademeleri (pulley) ve kayış seti yenilenmesi', 'Masa aralık lokmalarının ve koruma sisteminin kontrolü', 'Motor soğutma fanı, termik koruma ve kontaktör bakımı', 'Dijital devir göstergesi varsa kalibrasyonu', 'Bileme taşı veya şablon aparatı kalibrasyonu (opsiyonel)'],
+                ariz: ['İş parçasında titreme izi, mat yüzey yerine dalgalı yüzey çıkması', 'Mil freni yavaş çalışıyor veya milin rahat durmaması', 'Yüksek devirde aşırı ses, vızıltı veya uğultu artışı', 'Mil yüksekliği tekrar kendi kendine iniyor (kilitleme problemi)', 'Kayış değişimden sonra anormal ısınma']
+            },
+            {
+                num: '06', name: 'Profil Açma ve Çekme Makineleri', tag: 'Seri üretimin vazgeçilmez omurgası.',
+                icon: 'bi-grid-3x3-gap',
+                desc: 'Birden fazla bıçak kafasıyla bir iş parçasının dört yüzeyini aynı anda işleyen bu makineler, süpürgelik, pervaz, lambri ve parke üretiminin temelidir. Aynı anda 4, 5, 6 veya 7 kafada çalıştıkları için her kafanın ayrı ayrı balansı, besleme hızı ve kafalar arası senkronizasyon gerektirir.',
+                servis: ['Her bir bıçak kafası için ayrı balans ve salgı kontrolü', 'Besleme silindiri baskı sistemleri ve pnömatik ayarları', 'Kafalar arası senkronizasyon ve mesafe kalibrasyonu', 'Yan durdurucuların paralellik ayarı ve kızak yağlaması', 'Redüktör yağ değişimi, kayış sistemleri yenilenmesi', 'Elektrik panosu kontaktör ve koruma röleleri bakımı', 'Toz emiş debisinin ölçülmesi ve hat temizliği'],
+                ariz: ['Profilin dört yüzünde farklı kalite, bir kenarda sürekli cızırtılı yüzey', 'Besleme hızı azalıyor, parça kendiliğinden yavaşlıyor', 'Kafalar arasında sesli darbeler veya titreşim artışı', 'Kafaların sıralı başlatma sisteminde gecikme veya hata', 'Elektrik panosunda sigorta atması veya kontaktör yanıkları']
+            },
+            {
+                num: '07', name: 'Çoklu Delik Delme Makineleri', tag: 'Modüler mobilyanın hızlı kalbi.',
+                icon: 'bi-grid-1x2',
+                desc: 'Özellikle dolap, çekmece ve modüler mobilya üretiminde, bir panele onlarca deliğin aynı anda standart mesafe ve derinlikte açılması gerekir. Çoklu delik makineleri bu işi hassasiyetle yapan, birden fazla matkap mandreninin tek hareketle çalıştığı sistemlerdir.',
+                servis: ['Matkap mandrenleri hizalama kontrolü, eş zamanlı derinlik kalibrasyonu', 'Pnömatik silindir basınç kontrolü, contaların değişimi', 'Redüktör kutusu yağ değişimi ve dişli kontrolü', 'Durdurucu kızak sisteminin yağlanması ve paralel ayarı', 'Motor termik koruma ve elektrik kontaktör bakımı', 'Sıkıştırma plakası kauçuk yüzeylerinin yenilenmesi', 'Sayaç ve programlanabilir kontroller varsa kalibrasyonu'],
+                ariz: ['Bir veya birkaç mandrende dönmede salgı, delik çapında bozulma', 'Pnömatik iniş yavaş veya sert vuruş, sıçramalı delme', 'Deliklerde eş olmayan derinlik, bazı delikler yarım kalması', 'Makine sıfır konumuna dönmüyor veya geri gelmiyor', 'Panel sıkışması, parça kayması, kaçık delikler']
+            },
+            {
+                num: '08', name: 'Kavelya (Kavela) Çekme Makineleri', tag: 'Birleştirmenin en sessiz uzmanı.',
+                icon: 'bi-link-45deg',
+                desc: 'Mobilya imalatında görünmeyen ama en çok iş gören birleştirme yöntemlerinden biri olan kavelya (dowel) sistemi, karşılıklı iki parçaya eşit derinlikte ve aynı eksende delik açılmasını gerektirir. Ekseninden küçük bir sapma, bütün parçaların birleşmemesine yol açar.',
+                servis: ['Karşılıklı delik eksenlerinin sıfırlama kalibrasyonu', 'Baskı plakası pnömatik sistemin kontrol ve ayarı', 'Mil rulman sistemi ve mandren aşınma kontrolü', 'Parça tutucu çene mekanizmasının yenilenmesi', 'İlerletme hızı ayarı ve dönüş yönü doğrulama', 'Motor ve redüktör yağlama bakımı', 'Emniyet anahtarları ve koruma kapakları kontrolü'],
+                ariz: ['Kavelyalar parçayı birleştirmede eksenden kaçıyor', 'Delik çapında genişleme, kavelyaya tam oturmuyor', 'Baskı sisteminde kaçırma, parça hareket ediyor', 'Delme derinliğinde tutarsızlık, bazı delikler daha derin', 'Makinenin normal çevriminde gecikme veya durma']
+            },
+            {
+                num: '09', name: 'Kırlangıç Açma Makineleri', tag: 'Klasik ustalığın modern makinesi.',
+                icon: 'bi-triangle',
+                desc: 'Çekmece kutularının en kaliteli birleştirme yöntemi olan kırlangıç (dovetail) birleşimlerini seri olarak açan özel makinelerdir. Milin açısı, tarak frezenin yüksekliği ve parça sabitleme baskısı; kırlangıcın her iki parçada birebir uyum sağlaması için mutlak hassasiyet ister.',
+                servis: ['Freze mili açı ayarı ve paralel kızak sıfırlaması', 'Tarak freze yüksekliği standartlaştırma', 'Baskı plakası kauçuk yüzeyleri yenilenmesi', 'Parça tutucu çenelerin serbest çalışma kontrolü', 'Motor rulman bakımı ve termik ayarlar', 'Kılavuz şablonlarının aşınma kontrolü ve yenilenmesi', 'Fonksiyon testi ile parça uyumluluk kontrolü'],
+                ariz: ['Kırlangıç dişleri iki parçada uyumsuz, zorla birleşiyor', 'Freze parçaya zor giriyor, zorlu bir kesim sesi oluşuyor', 'Parçada kopuk veya eksik tarak dişleri çıkıyor', 'Baskı sisteminde gevşeme, titreşim artışı', 'Ölçülerin, makinenin daha önceki çıktılarından sapması']
+            },
+            {
+                num: '10', name: 'Ebatlama (Panel Kesim) Makineleri', tag: 'Büyük panelin disiplinli ustabaşı.',
+                icon: 'bi-bounding-box',
+                desc: 'Sunta, MDF, kaplamalı panel ve büyük boy ahşap levhaların temiz, çentiksiz ve ölçülü kesimi için vazgeçilmez olan ebatlama makineleri; ön çizici (kertici) bıçak, ana testere, yanal kızak ve basınç mekanizmalarının bir arada çalıştığı hassas sistemlerdir. Özellikle kaplamalı panel kesimde, çizici bıçakla ana bıçak arasındaki milimetrik senkron, işin kalitesini tamamen belirler.',
+                servis: ['Ön çizici bıçak ile ana testerenin aynı ekseni paylaşmasının kontrolü', 'Yanal kızak paralellik ayarı ve rulman bakımı', 'Testere yükseklik ve açı kalibrasyonu (90° ve 45°)', 'Parça baskı mekanizmaları (yukarıdan veya yandan) bakımı', 'Motor, kayış ve kaplin setinin kontrolü', 'Toz emiş üst ve alt boğaz temizliği, debi ölçümü', 'Lineer ve dijital ölçü göstergelerinin kalibrasyonu'],
+                ariz: ['Kaplamalı panelde kenarda çapak veya çekiş izi (çizici sorunu)', '90° kesim artık gönyesinde değil, dik açıdan sapma', 'Yanal kızak kaydırıldığında ağır veya takılarak hareket ediyor', 'Kesim sonrası parça boylarında 1-2 mm farklar oluşmaya başladı', 'Emniyet kapakları veya koruyucular düzgün kapanmıyor']
+            },
+            {
+                num: '11', name: 'Zımpara ve Kalibre Makineleri', tag: 'Yüzeyin son dokunuşunu veren büyük usta.',
+                icon: 'bi-soundwave',
+                desc: 'Geniş bantlı, kalibre veya silindirik zımpara makineleri, atölyenin son aşamasında devreye girer. Bir panelin kalibre edilmesi, yüzeyinin boya ve cilaya hazır hale getirilmesi; bu makinelerde yapılır. Zımpara bantının hizası, silindir baskısı, taşıyıcı konveyörün hızı ve sıcaklık kontrolü; kalite farkını belirleyen en önemli unsurlardır.',
+                servis: ['Zımpara bandı otomatik merkezleme (oszilasyon) sistemi bakımı', 'Silindir baskı basıncı ve paralellik ayarı', 'Konveyör bandının yenilenmesi, gergi ve merkezleme', 'Kalınlık sensörü veya dijital gösterge kalibrasyonu', 'Bant devir hızı ve redüktör yağ değişimi', 'Toz emiş sistemi bağlantı noktalarının kontrolü', 'Yangın güvenliği kıvılcım sensörü testi (varsa)'],
+                ariz: ['Panelin bir kenarı diğerinden daha fazla aşındırılıyor', 'Zımpara bandı kayıyor, kenarlarına doğru sürekli sapıyor', 'Konveyör bandında kasma, ileri-geri oynamalar', 'Panel üzerinde enine iz, yanık izi veya parlaklık farkı', 'Makine açıkken bant sıcaklığının hızla artması']
+            },
+            {
+                num: '12', name: 'Kaplama Pres ve Giyotin Makineleri', tag: 'İnce detayda büyük tecrübenin izi.',
+                icon: 'bi-stack',
+                desc: 'Kaplama giyotinleri, pres makineleri ve kaplama preparasyon ekipmanları; viniks veya doğal kaplama çalışan atölyeler için kritik ekipmanlardır. Bıçak hizası, hidrolik veya pnömatik basınç sistemi ve ısıtma plakaları bir arada hassas bir mühendislik ürünü oluşturur.',
+                servis: ['Hidrolik sistem basınç kontrolü, yağ ve conta yenilenmesi', 'Pres plakalarının paralellik ve düzlem kontrolü', 'Isıtma rezistans ve termostat kontrolü, sıcaklık kalibrasyonu', 'Giyotin bıçağı keskinleştirme ve açı ayarı', 'Parça sabitleme ayakları ve pnömatik hat kontrolleri', 'Elektrik panosu koruma rölesi ve sensör testi', 'Zaman röleleri ve program kartlarının doğrulanması'],
+                ariz: ['Pres basıncı düşük, plaka sonuna kadar kapanmıyor', 'Plakada farklı bölgelerde farklı sıcaklık', 'Kaplamada çatlama, çatlayan kenarlar, balon oluşumu', 'Hidrolik ünitesinden kaçak veya sesli ısınma', 'Giyotin kesiminde çentik, dalgalı veya izli kesim']
+            }
+        ];
+
+        /* ─── DATA: FAQ ─── */
+        const faqs = [
+            { q: 'Hangi markalara servis veriyorsunuz?', a: 'Türkiye\'de üretilen bütün yerli ağaç işleme makineleri markalarına servis veriyorum. 1990\'lardan bugüne kadar imal edilmiş olan; yatar daire testere, şerit testere, kalınlık, planya, freze, profil, delik, kavelya, kırlangıç, ebatlama, zımpara ve kaplama pres makineleri başta olmak üzere tüm ana makine gruplarında uzmanlığım bulunuyor. İthal markalar için de belirli modellere servis sunabiliyorum; detaylı bilgi için telefonla görüşebiliriz.' },
+            { q: 'Aynı gün servis mümkün mü?', a: 'Siteler ve yakın çevresinden gelen taleplere çoğu zaman aynı gün veya ertesi gün içinde müdahale ediyorum. Öncelik olarak üretim hattı duran müşterilerime yanıt veriyorum. Durumun aciliyetini arama sırasında belirtirseniz, en uygun zaman planlamasını birlikte yapabiliriz.' },
+            { q: 'Servis ücreti nasıl belirleniyor?', a: 'Ön değerlendirmeden sonra açık bir teklif sunuyorum. İşçilik, yedek parça, yol bedeli ve varsa ek maliyetler ayrı ayrı gösteriliyor. Onayınız olmadan hiçbir ek işlem yapmıyorum. Sürpriz maliyet alışkanlığım yok.' },
+            { q: 'Yaptığınız tamir garanti kapsamında mı?', a: 'Evet. Yaptığım bütün işçilikler belirli bir süre için garanti kapsamında. Değiştirdiğim yedek parçaların da ayrıca kendi üretici garantileri bulunuyor. Aynı arıza aynı parçada tekrarlarsa, işçilik ücreti almıyorum.' },
+            { q: 'Makineyi götürmeden tamir edebilir misiniz?', a: 'Arızaların büyük çoğunluğuna atölyenizde, yerinde müdahale edebiliyorum. Ancak büyük revizyonlar, yüzey taşlama işleri, elektrik panosu komple yenilemeleri gibi geniş kapsamlı işler için makineyi kendi atölyeme almak daha doğru sonuç verir. Bu karar yerinde yapılan inceleme ile birlikte veriliyor.' },
+            { q: 'Kullanılmış makine alırken danışmanlık veriyor musunuz?', a: 'Evet. İkinci el bir makine alırken yanınızda olabiliyor, makinenin fiziksel ve teknik durumunu yerinde değerlendirip size raporluyorum. Bu, genellikle ödeyeceğiniz bedelin çok küçük bir kısmı karşılığında büyük bir güvence sağlıyor.' },
+            { q: 'Eski bir makinenin yedek parçası bulunabilir mi?', a: 'Çoğu durumda evet. Üretimden kalkmış makineler için bile yerli imalathanelerle çalışarak özel imal yedek parça yaptırıyorum. Bazı parçalar için muadil çözümler geliştirip size sunuyorum. Teşhis sürecinde bu konu hakkında bilgilendirileceksiniz.' },
+            { q: 'Yalnızca Siteler\'de mi hizmet veriyorsunuz?', a: 'Hayır. Merkezim Siteler Ankara\'da olmakla birlikte, tüm Ankara ve yakın illerden gelen taleplere yanıt veriyorum. Uzak bölgelerdeki müşterilere de yol maliyeti dahil açık bir teklif sunuyorum.' }
+        ];
+
+        /* ─── DATA: MARQUEE ─── */
+        const marqueeItems = ['Yatar Daire Testere', 'Şerit Testere', 'Kalınlık', 'Planya', 'Dikey Freze', 'Zıvana', 'Profil Açma', 'Çoklu Delik', 'Kavelya', 'Kırlangıç', 'Ebatlama', 'Zımpara · Kalibre', 'Kaplama Pres', 'Giyotin', 'Yedek Parça', 'Kalibrasyon'];
+
+        /* ─── RENDER MACHINES ─── */
+        const grid = document.getElementById('machineGrid');
+        machines.forEach((m, i) => {
+            const card = document.createElement('div');
+            card.className = 'machine-card';
+            card.id = `mc-${i}`;
+            card.innerHTML = `
+                <div class="machine-head" data-i="${i}">
+                    <div>
+                        <div class="machine-num">${m.num}</div>
+                        <div class="machine-title">${m.name}</div>
+                        <div class="machine-tag">${m.tag}</div>
+                    </div>
+                    <i class="bi bi-chevron-down machine-chev" style="font-size:1.2rem;"></i>
+                </div>
+                <div class="machine-body">
+                    <div class="machine-body-inner">
+                        <p>${m.desc}</p>
+                        <div class="machine-section-label"><i class="bi bi-tools"></i> Yaptığım Servis İşlemleri</div>
+                        <ul class="machine-list">${m.servis.map(s => `<li>${s}</li>`).join('')}</ul>
+                        <div class="machine-section-label"><i class="bi bi-exclamation-triangle-fill"></i> Dikkat Etmeniz Gereken Arıza Belirtileri</div>
+                        <ul class="machine-list">${m.ariz.map(a => `<li>${a}</li>`).join('')}</ul>
+                    </div>
+                </div>`;
+            grid.appendChild(card);
+        });
+
+        grid.addEventListener('click', e => {
+            const head = e.target.closest('.machine-head');
+            if (!head) return;
+            const card = head.parentElement;
+            const isOpen = card.classList.contains('active');
+            document.querySelectorAll('.machine-card.active').forEach(c => c.classList.remove('active'));
+            if (!isOpen) {
+                card.classList.add('active');
+                setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 320);
+            }
+        });
+
+        /* ─── RENDER FAQ ─── */
+        const faqList = document.getElementById('faqList');
+        faqs.forEach((f, i) => {
+            const item = document.createElement('div');
+            item.className = 'faq-item';
+            item.innerHTML = `
+                <div class="faq-q">
+                    <span>${f.q}</span>
+                    <span class="faq-q-icon"><i class="bi bi-plus-lg"></i></span>
+                </div>
+                <div class="faq-a"><div class="faq-a-inner">${f.a}</div></div>`;
+            item.querySelector('.faq-q').addEventListener('click', () => {
+                const open = item.classList.contains('open');
+                document.querySelectorAll('.faq-item.open').forEach(x => x.classList.remove('open'));
+                if (!open) item.classList.add('open');
+            });
+            faqList.appendChild(item);
+        });
+
+        /* ─── MARQUEE (duplicated for seamless loop) ─── */
+        const marqueeEl = document.getElementById('marquee');
+        const renderMarquee = () => {
+            const set = marqueeItems.map(t => `<span class="marquee-item">${t} <i class="bi bi-asterisk"></i></span>`).join('');
+            marqueeEl.innerHTML = set + set;
+        };
+        renderMarquee();
+
+        /* ─── NAV: scrolled state + mobile toggle ─── */
+        const nav = document.getElementById('nav');
+        const navToggle = document.getElementById('navToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let lastY = 0;
+        window.addEventListener('scroll', () => {
+            const y = window.scrollY;
+            nav.classList.toggle('scrolled', y > 30);
+            lastY = y;
+        });
+        navToggle.addEventListener('click', () => navToggle.classList.toggle('open'));
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navToggle.classList.remove('open')));
+
+        /* ─── REVEAL ON SCROLL ─── */
+        const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(en => {
+                    if (en.isIntersecting) {
+                        en.target.classList.add('in');
+                        io.unobserve(en.target);
+                    }
+                });
+            }, { threshold: .08, rootMargin: '0px 0px -40px 0px' });
+            revealEls.forEach(el => io.observe(el));
+        } else {
+            revealEls.forEach(el => el.classList.add('in'));
+        }
+        // Safety net: force-reveal anything still hidden after 1.5s (e.g. tab restored mid-scroll)
+        setTimeout(() => {
+            document.querySelectorAll('.reveal:not(.in), .reveal-stagger:not(.in)').forEach(el => el.classList.add('in'));
+        }, 1500);
+
+        /* ─── COUNT-UP NUMBERS ─── */
+        document.querySelectorAll('[data-count]').forEach(el => {
+            const target = +el.dataset.count;
+            const suffix = el.querySelector('.plus')?.outerHTML || '';
+            const cIO = new IntersectionObserver(([en]) => {
+                if (!en.isIntersecting) return;
+                cIO.disconnect();
+                let n = 0;
+                const dur = 1400;
+                const start = performance.now();
+                const tick = (t) => {
+                    const p = Math.min((t - start) / dur, 1);
+                    const eased = 1 - Math.pow(1 - p, 3);
+                    n = Math.round(eased * target);
+                    el.innerHTML = n + suffix;
+                    if (p < 1) requestAnimationFrame(tick);
+                };
+                requestAnimationFrame(tick);
+            }, { threshold: .5 });
+            cIO.observe(el);
+        });
+
+        /* ─── SPOTLIGHT FOLLOWS POINTER ─── */
+        const spot = document.getElementById('spot');
+        let sx = window.innerWidth / 2, sy = window.innerHeight / 2;
+        let tx = sx, ty = sy;
+        document.addEventListener('pointermove', e => {
+            tx = e.clientX;
+            ty = e.clientY;
+        });
+        const animateSpot = () => {
+            sx += (tx - sx) * .08;
+            sy += (ty - sy) * .08;
+            spot.style.left = sx + 'px';
+            spot.style.top = sy + 'px';
+            requestAnimationFrame(animateSpot);
+        };
+        animateSpot();
+
+        /* ─── BENTO CARD HOVER GLOW ─── */
+        document.querySelectorAll('.bento-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const r = card.getBoundingClientRect();
+                card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+                card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+            });
+        });
+
+        /* ─── TIMELINE PROGRESS + STEP ACTIVATION ─── */
+        const timeline = document.getElementById('timeline');
+        const tProgress = document.getElementById('timelineProgress');
+        const steps = document.querySelectorAll('.step');
+        window.addEventListener('scroll', () => {
+            const r = timeline.getBoundingClientRect();
+            const wh = window.innerHeight;
+            const total = r.height;
+            const scrolled = Math.max(0, Math.min(total, wh * .5 - r.top));
+            const ratio = total > 0 ? Math.max(0, Math.min(1, scrolled / (total - wh * .3))) : 0;
+            tProgress.style.height = (ratio * 100) + '%';
+            steps.forEach((s, i) => {
+                const sr = s.getBoundingClientRect();
+                if (sr.top < wh * .65) s.classList.add('active');
+                else s.classList.remove('active');
+            });
+        });
+
+        /* ─── HERO PARALLAX ─── */
+        const heroVisual = document.querySelector('.hero-visual');
+        if (heroVisual) {
+            const cards = heroVisual.querySelectorAll('.hero-img-card');
+            heroVisual.addEventListener('mousemove', e => {
+                const r = heroVisual.getBoundingClientRect();
+                const px = (e.clientX - r.left) / r.width - .5;
+                const py = (e.clientY - r.top) / r.height - .5;
+                cards.forEach((c, i) => {
+                    const depth = (i + 1) * 8;
+                    const baseRot = c.classList.contains('hero-img-1') ? 2 : c.classList.contains('hero-img-2') ? -4 : 3;
+                    c.style.transform = `translate(${px * depth}px, ${py * depth}px) rotate(${baseRot + px * 2}deg)`;
+                });
+            });
+            heroVisual.addEventListener('mouseleave', () => {
+                cards.forEach(c => {
+                    const baseRot = c.classList.contains('hero-img-1') ? 2 : c.classList.contains('hero-img-2') ? -4 : 3;
+                    c.style.transform = `rotate(${baseRot}deg)`;
+                });
+            });
+        }
+
+        /* ─── YEAR ─── */
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+
+</body>
+
+</html>
